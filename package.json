@@ -1,0 +1,15 @@
+{
+  "name": "stellaria-fe-test",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Stellaria FE test — animated 300x600 banner and 600px responsive email.",
+  "type": "commonjs",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "send-test": "node send-test.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "nodemailer": "^6.9.14"
+  }
+}

@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=300, initial-scale=1" />
+    <title>Stellaria — 300×600</title>
+    <style>
+      :root {
+        --obsidian-900: #05070c;
+        --obsidian-800: #0b1426;
+        --obsidian-700: #111c36;
+        --ice-050: #f5f7fb;
+        --ice-200: #d6dceb;
+        --ice-400: #8c96ae;
+        --plasma-500: #6fe4f3;
+        --signal-warn: #ffc75a;
+
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-slot: cubic-bezier(0.2, 0.85, 0.25, 1);
+
+        --t-f1-headline: 100ms;
+        --t-f1-sub: 480ms;
+        --t-slot: 2500ms;
+        --t-slot-dur: 720ms;
+        --t-f2-capsule: 3280ms;
+        --t-f2-copy: 3340ms;
+        --t-f2-sub: 3600ms;
+        --t-f2-cta: 3820ms;
+        --t-cross: 5600ms;
+        --t-cross-dur: 720ms;
+        --t-count: 6240ms;
+        --t-count-dur: 1500ms;
+        --t-f3-text: 6500ms;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: #1a1a1a;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        color: var(--ice-050);
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      /* Banner shell */
+      .banner {
+        position: relative;
+        width: 300px;
+        height: 600px;
+        overflow: hidden;
+        background: var(--obsidian-900);
+        border-radius: 4px;
+        box-shadow:
+          0 24px 60px -20px rgba(0, 0, 0, 0.6),
+          0 0 0 1px rgba(255, 255, 255, 0.04);
+        user-select: none;
+      }
+
+      /* Top: animated frame area (300×300) */
+      .frame-area {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            120% 80% at 50% 0%,
+            rgba(111, 228, 243, 0.1) 0%,
+            rgba(111, 228, 243, 0) 60%
+          ),
+          linear-gradient(
+            180deg,
+            var(--obsidian-800) 0%,
+            var(--obsidian-900) 100%
+          );
+      }
+      .frame-area::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            1px 1px at 30% 25%,
+            rgba(255, 255, 255, 0.5),
+            transparent 70%
+          ),
+          radial-gradient(
+            1px 1px at 70% 60%,
+            rgba(255, 255, 255, 0.35),
+            transparent 70%
+          ),
+          radial-gradient(
+            1px 1px at 20% 78%,
+            rgba(255, 255, 255, 0.4),
+            transparent 70%
+          ),
+          radial-gradient(
+            1px 1px at 82% 18%,
+            rgba(255, 255, 255, 0.3),
+            transparent 70%
+          );
+        opacity: 0.55;
+        pointer-events: none;
+      }
+
+      .wordmark {
+        position: absolute;
+        top: 16px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        color: var(--plasma-500);
+        text-transform: uppercase;
+        z-index: 5;
+      }
+      .wordmark::after {
+        content: "";
+        display: block;
+        width: 18px;
+        height: 1px;
+        margin: 8px auto 0;
+        background: var(--plasma-500);
+        opacity: 0.5;
+      }
+
+      /* Reel: F1 + F2 (slot machine) */
+      .reel {
+        position: absolute;
+        inset: 0;
+        will-change: transform;
+        animation: slot var(--t-slot-dur) var(--ease-slot) var(--t-slot)
+          forwards;
+      }
+      @keyframes slot {
+        to {
+          transform: translateY(-100%);
+        }
+      }
+
+      .f1-text,
+      .f2-text {
+        position: absolute;
+        left: 0;
+        right: 0;
+        padding: 0 24px;
+        text-align: center;
+      }
+
+      .f1-text {
+        top: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .headline {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.015em;
+        color: var(--ice-050);
+        opacity: 0;
+        transform: translateY(22px);
+        animation: rise 800ms var(--ease-out) var(--t-f1-headline) forwards;
+      }
+      .f1-text .sub {
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.35;
+        letter-spacing: 0.04em;
+        color: var(--ice-200);
+        margin-top: 10px;
+        opacity: 0;
+        transform: translateY(18px);
+        animation: rise 700ms var(--ease-out) var(--t-f1-sub) forwards;
+      }
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .f2-text {
+        top: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding-top: 50px;
+        gap: 10px;
+        opacity: 1;
+        animation: fade-out 600ms var(--ease-out) var(--t-cross) forwards;
+      }
+      .f2-text .copy {
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        color: var(--ice-050);
+        opacity: 0;
+        transform: translateY(10px);
+        animation: rise 600ms var(--ease-out) var(--t-f2-copy) forwards;
+      }
+      .f2-text .sub {
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--ice-200);
+        opacity: 0;
+        transform: translateY(10px);
+        animation: rise 600ms var(--ease-out) var(--t-f2-sub) forwards;
+      }
+      @keyframes fade-out {
+        to {
+          opacity: 0;
+        }
+      }
+
+      /* F3 stat block (top-left: number + label) */
+      .f3-stat {
+        position: absolute;
+        top: 56px;
+        left: 22px;
+        width: 150px;
+        opacity: 0;
+        will-change: opacity, transform;
+        animation: f3-in var(--t-cross-dur) var(--ease-out) var(--t-cross)
+          forwards;
+      }
+      @keyframes f3-in {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .stat-num {
+        font-size: 62px;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--plasma-500);
+        font-variant-numeric: tabular-nums;
+      }
+      .stat-label {
+        margin-top: 6px;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ice-200);
+      }
+
+      /* F3 text block (bottom: headline + sub, full width) */
+      .f3-text {
+        position: absolute;
+        top: 168px;
+        left: 22px;
+        right: 22px;
+        text-align: left;
+        opacity: 0;
+        will-change: opacity, transform;
+        animation: f3-in 700ms var(--ease-out) var(--t-f3-text) forwards;
+      }
+      .f3-text .f3-headline {
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.18;
+        letter-spacing: -0.005em;
+        color: var(--ice-050);
+      }
+      .f3-text .f3-sub {
+        margin-top: 6px;
+        font-size: 10.5px;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--ice-200);
+      }
+
+      /* Shared capsule */
+      .capsule {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 170px;
+        height: auto;
+        transform: translate(-50%, -50%) translate(0, 0) scale(0.6);
+        opacity: 0;
+        will-change: transform, opacity;
+        filter: drop-shadow(0 12px 24px rgba(111, 228, 243, 0.18));
+        animation:
+          capsule-in 720ms var(--ease-out) var(--t-f2-capsule) forwards,
+          capsule-shift var(--t-cross-dur) var(--ease-out) var(--t-cross)
+            forwards;
+      }
+      @keyframes capsule-in {
+        from {
+          transform: translate(-50%, -50%) translate(0, 0) scale(0.6);
+          opacity: 0;
+        }
+        to {
+          transform: translate(-50%, -50%) translate(0, 48px) scale(0.92);
+          opacity: 1;
+        }
+      }
+      @keyframes capsule-shift {
+        from {
+          transform: translate(-50%, -50%) translate(0, 48px) scale(0.92);
+          opacity: 1;
+        }
+        to {
+          transform: translate(-50%, -50%) translate(88px, -68px) scale(0.42);
+          opacity: 1;
+        }
+      }
+
+      /* Shared CTA (pinned) */
+      .cta {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(12px);
+        opacity: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--obsidian-900);
+        background: var(--plasma-500);
+        border-radius: 999px;
+        text-decoration: none;
+        white-space: nowrap;
+        will-change: transform, opacity;
+        animation: cta-in 600ms var(--ease-out) var(--t-f2-cta) forwards;
+      }
+      .cta::after {
+        content: "→";
+        font-size: 13px;
+        line-height: 1;
+        transform: translateY(-0.5px);
+      }
+      @keyframes cta-in {
+        to {
+          transform: translateX(-50%) translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* Bottom: ISI panel (300×300) */
+      .isi-panel {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        background: var(--obsidian-800);
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+        display: flex;
+        flex-direction: column;
+      }
+      .isi-title {
+        flex-shrink: 0;
+        padding: 12px 16px 8px;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ice-050);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        background: var(--obsidian-900);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .isi-title .scroll-hint {
+        font-size: 8.5px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        color: var(--ice-400);
+      }
+      .isi-scroll {
+        flex: 1;
+        overflow-y: auto;
+        padding: 12px 16px 14px;
+        font-size: 10px;
+        line-height: 1.5;
+        color: var(--ice-200);
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+      }
+      .isi-scroll::-webkit-scrollbar {
+        width: 4px;
+      }
+      .isi-scroll::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .isi-scroll::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.18);
+        border-radius: 4px;
+      }
+      .isi-scroll p {
+        margin-bottom: 8px;
+      }
+      .isi-scroll strong {
+        color: var(--ice-050);
+        font-weight: 700;
+      }
+      .isi-scroll .warn {
+        color: var(--signal-warn);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 9px;
+        display: inline-block;
+        margin-right: 4px;
+      }
+      .isi-scroll a {
+        color: var(--plasma-500);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      /* Reduced motion fallback: show final state */
+      @media (prefers-reduced-motion: reduce) {
+        .reel,
+        .f1-text .headline,
+        .f1-text .sub,
+        .f2-text,
+        .f2-text .copy,
+        .f2-text .sub,
+        .f3-stat,
+        .f3-text,
+        .capsule,
+        .cta {
+          animation: none !important;
+        }
+        .reel {
+          transform: translateY(-100%);
+        }
+        .f1-text .headline,
+        .f1-text .sub {
+          opacity: 1;
+          transform: none;
+        }
+        .f2-text {
+          opacity: 0;
+        }
+        .f2-text .copy,
+        .f2-text .sub {
+          opacity: 1;
+          transform: none;
+        }
+        .f3-stat,
+        .f3-text {
+          opacity: 1;
+          transform: none;
+        }
+        .capsule {
+          transform: translate(-50%, -50%) translate(88px, -68px) scale(0.42);
+          opacity: 1;
+        }
+        .cta {
+          transform: translateX(-50%);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="banner" role="img" aria-label="Stellaria animated banner">
+      <!-- TOP 300×300 — animated frames -->
+      <div class="frame-area" aria-hidden="true">
+        <div class="wordmark">Stellaria</div>
+
+        <div class="reel">
+          <div class="f1-text">
+            <div class="headline">
+              The only support&nbsp;pill<br />for interstellar crew.
+            </div>
+            <div class="sub">Stellaria™ · morphanidine-C 12&nbsp;mg</div>
+          </div>
+          <div class="f2-text">
+            <div class="copy">
+              Zero post-thaw hangover<br />in clinical trials.
+            </div>
+            <div class="sub">
+              For licensed deep-space crew<br />prescribed pre-mission.
+            </div>
+          </div>
+        </div>
+
+        <div class="f3-stat">
+          <div class="stat-num"><span id="count">0</span></div>
+          <div class="stat-label">Pilots studied</div>
+        </div>
+
+        <div class="f3-text">
+          <div class="f3-headline">
+            Cleared for missions&nbsp;≥&nbsp;2.4&nbsp;AU.
+          </div>
+          <div class="f3-sub">
+            Studied across Mars-transit and Belt-rotation protocols.
+          </div>
+        </div>
+
+        <img class="capsule" src="assets/stellaria-capsule.png" alt="" />
+
+        <a class="cta" href="#" aria-label="Learn more about Stellaria"
+          >Learn More</a
+        >
+      </div>
+
+      <!-- BOTTOM 300×300 — fixed ISI panel -->
+      <aside class="isi-panel" aria-label="Important Safety Information">
+        <div class="isi-title">
+          <span>Important Safety Information</span>
+          <span class="scroll-hint">scroll ↓</span>
+        </div>
+        <div class="isi-scroll" tabindex="0">
+          <p>
+            <span class="warn">Boxed Warning</span
+            ><strong>Ion drive co-exposure and cardiac arrhythmia.</strong>
+            Concurrent ion drive co-exposure within 6 hours of Stellaria
+            administration has been associated with prolonged QT interval and,
+            in rare cases, Torsades-class arrhythmia during cryo-induction. Do
+            not administer Stellaria within 6 hours of active ion drive
+            proximity (≤&nbsp;40&nbsp;m, shielded), or within 12 hours
+            (unshielded). Obtain a baseline ECG prior to first dose and prior to
+            any subsequent cryo-induction cycle.
+          </p>
+
+          <p>
+            <strong>Indication:</strong> STELLARIA (morphanidine-C) tablets are
+            indicated as hibernation-assist therapy in licensed deep-space
+            personnel ≥&nbsp;21 years of age undergoing planned cryo-induction
+            on missions of 90 days or longer. Stellaria is intended for
+            pre-mission administration under the supervision of a Fleet Medical
+            Officer.
+          </p>
+
+          <p>
+            <strong>Contraindications:</strong> Stellaria is contraindicated in
+            patients with: known hypersensitivity to morphanidine-C or any
+            tablet excipient; active cryo-sensitization syndrome (CSS);
+            uncorrected Grade II or higher telomeric instability; concurrent use
+            of Class-III temporal stabilizers (e.g., chronazepam, temporalin);
+            pregnancy confirmed or suspected at time of dosing.
+          </p>
+
+          <p>
+            Please see <a href="#">full Prescribing Information</a>, including
+            Boxed Warning, at stellaria-hcp.dsp.
+          </p>
+
+          <p style="color: var(--ice-400); font-size: 9px; margin-top: 10px">
+            © 2095 Deep Space Pharma. STL-PI-2095-03.
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <script>
+      (function () {
+        var reduce =
+          window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var el = document.getElementById("count");
+        var FINAL = 412;
+
+        if (reduce) {
+          el.textContent = FINAL;
+          return;
+        }
+
+        var root = getComputedStyle(document.documentElement);
+        var startMs = parseFloat(root.getPropertyValue("--t-count")) || 6120;
+        var durMs = parseFloat(root.getPropertyValue("--t-count-dur")) || 1500;
+
+        function easeOutCubic(t) {
+          return 1 - Math.pow(1 - t, 3);
+        }
+
+        function start() {
+          var t0 = performance.now();
+          function tick(now) {
+            var t = Math.min((now - t0) / durMs, 1);
+            el.textContent = Math.round(FINAL * easeOutCubic(t));
+            if (t < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        }
+
+        setTimeout(start, startMs);
+      })();
+    </script>
+  </body>
+</html>
